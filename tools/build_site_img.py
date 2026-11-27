@@ -1,5 +1,5 @@
 import sys, os
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(__file__)); sys.path.insert(0, os.environ.get("MOCKUP_DIR", ""))  # garmin-crush-watch tools/store-mockups
 from PIL import Image, ImageDraw
 from mockup import watch
 S = sys.argv[1]; OUT = sys.argv[2]
@@ -24,16 +24,16 @@ def disc(im, size=220):
 
 BW = 0.86
 F = {
- 'retro-lcd':   (['retro-lcd/lite_0.jpg','retro-lcd/lite_1.jpg','retro-lcd/lite_2.jpg','retro-lcd/lite_3.jpg'], 'graphite','orange', 1),
+ 'retro-lcd':   (['retro-lcd/lite_hero.png','retro-lcd/lite_amber.png','retro-lcd/lite_mono.png','retro-lcd/pro_berry.png'], 'graphite','orange', 0.97),
  'alarm-chrono':(['alarm-chrono/upload-public_screen1.jpg','alarm-chrono/upload-public_screen2.jpg','alarm-chrono/upload-public_screen3.jpg','alarm-chrono/upload-public_screen4.jpg'], 'black','black', 1),
- 'quad-achievements':(['quad/quad-achievements-1-classic.png','quad/quad-achievements-2-neon-achieved.png','quad/quad-achievements-3-sunset-custom.png','quad/quad-achievements-4-always-on.png'],'graphite','navy',1),
- 'cockpit':     (['cockpit/raw_cockpit-default.png','cockpit/raw_cockpit-ice-blue.png','cockpit/raw_cockpit-lime.png','cockpit/raw_cockpit-crimson-accent-gauges.png'],'black','olive',1),
- 'big-lcd':     (['big-lcd/big-lcd-classic.png','big-lcd/big-lcd-negative-amber.png','big-lcd/big-lcd-blue.png','big-lcd/big-lcd-negative-green.png'],'titanium','grey',1),
- 'goal-bars':   (['goal-bars/goal-bars-free-1-default.png','goal-bars/goal-bars-pro-1-gold.png','goal-bars/goal-bars-pro-5-neon.png','goal-bars/goal-bars-pro-4-candy-time-colour.png'],'graphite','black',1),
+ 'quad-achievements':(['quad/free_screen1.jpg','quad/quad-achievements-2-neon-achieved.png','quad/quad-achievements-3-sunset-custom.png','quad/quad-achievements-4-always-on.png'],'graphite','navy',1),
+ 'cockpit':     (['cockpit/upload-free_screen1.jpg','cockpit/raw_cockpit-ice-blue.png','cockpit/raw_cockpit-lime.png','cockpit/raw_cockpit-crimson-accent-gauges.png'],'black','olive',1),
+ 'big-lcd':     (['big-lcd/upload-free_screen1.jpg','big-lcd/big-lcd-negative-amber.png','big-lcd/big-lcd-blue.png','big-lcd/big-lcd-negative-green.png'],'titanium','grey',1),
+ 'goal-bars':   (['goal-bars/upload_screen1.jpg','goal-bars/goal-bars-pro-1-gold.png','goal-bars/goal-bars-pro-5-neon.png','goal-bars/goal-bars-pro-4-candy-time-colour.png'],'graphite','black',1),
  'lima-charlie':(['lima-charlie/upload-free_screen1.jpg','lima-charlie/upload_screen2.jpg','lima-charlie/upload_screen3.jpg','lima-charlie/upload_screen4.jpg'],'black','olive',1),
  'clear-view':  (['clear-view/clear-view-1-default-500.jpg','clear-view/clear-view-2-yellow-24h-500.jpg','clear-view/clear-view-3-extra-large-500.jpg','clear-view/clear-view-5-low-vision-font-500.jpg'],'graphite','black',1),
  'big-weather': (['big-weather/screen0.png','big-weather/screen2.png','big-weather/screen3.png','big-weather/screen4.png'],'graphite','navy',BW),
- 'full-circle': (['full-circle/screen1.png','full-circle/cover.png','full-circle/screen2.png'],'titanium','grey',1),
+ 'full-circle': (['full-circle/upload_screen1.png','full-circle/upload_pro-neon.png','full-circle/upload_pro-ocean.png','full-circle/upload_pro-sunset.png'],'titanium','grey',1),
  'meridian':    (['meridian/meridian-clean.png','meridian/meridian-three.png','meridian/meridian-small.png'],'titanium','black',1),
  'diver':       (['diver/diver-blue.jpg','diver/diver-black.jpg','diver/diver-green.jpg','diver/diver-graphite.jpg'],'black','navy',1),
 }
