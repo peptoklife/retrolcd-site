@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RetroLCD: retro LCD watch faces for Garmin</title>
-<meta name="description" content="Retro LCD watch faces for Garmin fēnix, epix, Forerunner and Venu AMOLED watches. Segment digits, 70s sunset stripes and the data you use every day. Retro LCD Lite is free on the Connect IQ Store.">
+<title>Retro LCD: watch faces for Garmin AMOLED watches</title>
+<meta name="description" content="12 watch faces for Garmin fēnix, epix, Forerunner and Venu AMOLED watches: segment LCDs, goal rings, large print and analogue dials. All the data is free; Pro editions sell looks only. No trials, no unlock codes.">
 <meta name="theme-color" content="#0E1B33">
-<meta property="og:title" content="RetroLCD: retro LCD watch faces for Garmin">
-<meta property="og:description" content="Segment digits, sunset stripes and the data you actually use. Retro LCD Lite is free on the Connect IQ Store.">
+<meta property="og:title" content="Retro LCD: watch faces for Garmin AMOLED watches">
+<meta property="og:description" content="Segment LCDs, goal rings, large print and analogue dials. All the data is free. No trials, no unlock codes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://retrolcd.com/">
 <meta property="og:image" content="https://retrolcd.com/og.jpg">
@@ -19,318 +19,447 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #0E1B33;
-    --deep: #081120;
-    --cream: #F1E3CC;
-    --gold: #F2B33D;
-    --muted: #9AABC8;
-    --lcd: #C8D6AE;
-    --ink: #1D2617;
+    --navy: #0E1B33; --deep: #081120; --panel: #132544; --line: rgba(241,227,204,.12);
+    --cream: #F1E3CC; --gold: #F2B33D; --muted: #9AABC8; --body: #D3DCEC;
+    --lcd: #C8D6AE; --ink: #1D2617;
     --s1: #FFD400; --s2: #FF8A00; --s3: #E0701A; --s4: #CC3F1C;
-    --wrap: 1140px;
+    --wrap: 1180px;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body {
-    margin: 0;
-    background: var(--navy);
-    color: var(--cream);
-    font-family: "Archivo", system-ui, sans-serif;
-    font-size: 18px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
+  body { margin: 0; background: var(--navy); color: var(--cream); font-family: "Archivo", system-ui, sans-serif;
+         font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   img { max-width: 100%; height: auto; display: block; }
   a { color: inherit; }
-  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--s1); outline-offset: 3px; border-radius: 6px; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--s1); outline-offset: 3px; border-radius: 6px; }
   .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
-  .wide { font-stretch: 125%; }
+  @media (max-width: 600px) { .wrap { padding: 0 16px; } }
+  .stripes { height: 8px; background: linear-gradient(var(--s1) 0 25%, var(--s2) 25% 50%, var(--s3) 50% 75%, var(--s4) 75%); }
 
-  /* the sunset band: the brand's one loud device */
-  .band { display: grid; grid-template-rows: repeat(4, 1fr); }
-  .band { pointer-events: none; }
-  .band i { display: block; }
-  .band i:nth-child(1) { background: var(--s1); }
-  .band i:nth-child(2) { background: var(--s2); }
-  .band i:nth-child(3) { background: var(--s3); }
-  .band i:nth-child(4) { background: var(--s4); }
+  /* sticky bar */
+  .bar { position: sticky; top: 0; z-index: 20; background: rgba(14,27,51,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .bar .logo img { width: 132px; }
+  .bar nav { display: flex; gap: 24px; font-size: 15px; margin-left: auto; }
+  .bar nav a { text-decoration: none; color: var(--muted); }
+  .bar nav a:hover { color: var(--cream); }
+  .bar .btn { padding: 9px 16px; font-size: 15px; box-shadow: none; }
+  @media (max-width: 860px) { .bar nav { display: none; } .bar .btn { margin-left: auto; } }
 
-  /* header */
-  .top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-  .top img { width: 170px; }
-  .top nav { display: flex; gap: 26px; font-size: 16px; }
-  .top nav a { text-decoration: none; color: var(--muted); }
-  .top nav a:hover { color: var(--cream); }
-  @media (max-width: 680px) { .top nav { display: none; } }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--gold); color: var(--navy);
+         text-decoration: none; font-weight: 750; font-size: 17px; padding: 14px 22px; border-radius: 10px; box-shadow: 0 3px 0 #A86E10; }
+  .btn:hover { background: var(--s1); }
+  .btn-quiet { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 2px rgba(241,227,204,.3); }
+  .btn-quiet:hover { background: rgba(241,227,204,.08); }
 
   /* hero */
-  .hero { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 75% 45%, #22406E 0%, var(--navy) 55%, var(--deep) 100%); }
-  .hero-grid { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 12px; min-height: 620px; }
-  .hero .band { position: absolute; left: 46%; right: 0; top: 57%; height: 132px; transform: translateY(-50%); border-radius: 66px 0 0 66px; overflow: hidden; }
-  .hero-copy { position: relative; z-index: 2; padding: 40px 0 70px; }
-  h1 {
-    font-stretch: 125%; font-weight: 850; line-height: 0.98; letter-spacing: -0.01em;
-    font-size: clamp(44px, 6.4vw, 82px); margin: 0 0 22px;
+  .hero { position: relative; background: radial-gradient(90% 70% at 50% 72%, #23447A 0%, var(--navy) 58%, var(--deep) 100%); overflow: hidden; }
+  .hero-copy { text-align: center; padding: 72px 0 8px; position: relative; z-index: 2; }
+  .eyebrow { display: inline-block; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  h1 { font-stretch: 125%; font-weight: 850; line-height: .98; letter-spacing: -0.01em; font-size: clamp(40px, 7vw, 88px); margin: 0 auto 20px; max-width: 13em; }
+  .lede { font-size: clamp(18px, 2vw, 21px); color: var(--body); max-width: 34em; margin: 0 auto 28px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .hero-art { position: relative; margin: 36px auto 0; max-width: 1180px; }
+  .hero-art::before { content: ""; position: absolute; left: -10vw; right: -10vw; top: 52%; height: 32%; transform: translateY(-50%);
+    background: linear-gradient(var(--s1) 0 25%, var(--s2) 25% 50%, var(--s3) 50% 75%, var(--s4) 75%); }
+  .hero-art img { position: relative; width: 100%; }
+  .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; padding: 34px 0 44px; margin: 0; list-style: none; font-size: 15px; color: var(--body); position: relative; }
+  .trust li::before { content: "■"; color: var(--lcd); margin-right: 8px; font-size: 11px; vertical-align: 2px; }
+  @media (max-width: 600px) {
+    .hero-copy { padding-top: 44px; }
+    .hero-art { margin: 6px -16px 0; width: calc(100% + 32px); }
+    .hero-art img { width: 150%; max-width: none; margin-left: -25%; }
+    .trust { justify-content: flex-start; flex-direction: column; gap: 6px; padding-left: 4px; }
   }
-  .lede { font-size: 21px; color: #D3DCEC; max-width: 30em; margin: 0 0 30px; }
-  .hero-art { position: relative; z-index: 1; margin-right: -60px; }
-  .hero-art img { width: 100%; max-width: 760px; margin-left: auto; }
-  @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr; min-height: 0; }
-    .hero-copy { padding: 24px 0 0; }
-    .hero-art { margin: 0 -24px; }
-    .hero .band { display: none; }
-    .hero-art::before { pointer-events: none; content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 84px; transform: translateY(-50%);
-      background: linear-gradient(var(--s1) 0 25%, var(--s2) 25% 50%, var(--s3) 50% 75%, var(--s4) 75% 100%); }
-    .hero-art img { position: relative; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-art::before { transform-origin: center; animation: sweep 1s cubic-bezier(.2,.7,.2,1) both; }
+    .hero-art img { animation: rise 1s .3s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes sweep { from { transform: translateY(-50%) scaleX(0); } to { transform: translateY(-50%) scaleX(1); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
   }
 
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: var(--gold); color: var(--navy); text-decoration: none;
-    font-weight: 750; font-size: 18px; padding: 15px 24px; border-radius: 10px;
-    box-shadow: 0 3px 0 #A86E10;
-  }
-  .btn:hover { background: var(--s1); }
-  .btn-quiet { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 2px rgba(241,227,204,.35); }
-  .btn-quiet:hover { background: rgba(241,227,204,.08); }
-  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-  .fine { font-size: 15px; color: var(--muted); margin-top: 16px; }
-
-  /* sections */
   section { padding: 96px 0; }
-  h2 { font-stretch: 125%; font-weight: 820; font-size: clamp(32px, 4vw, 50px); line-height: 1.04; margin: 0 0 14px; }
-  .intro { color: var(--muted); max-width: 36em; margin: 0 0 56px; font-size: 19px; }
+  @media (max-width: 600px) { section { padding: 64px 0; } }
+  h2 { font-stretch: 125%; font-weight: 820; font-size: clamp(32px, 4.4vw, 54px); line-height: 1.03; margin: 0 0 14px; }
+  .intro { color: var(--muted); max-width: 38em; margin: 0 0 40px; font-size: 19px; }
 
-  /* the collection: alternating rows, not a card grid */
-  .face { display: grid; grid-template-columns: 340px 1fr; gap: 48px; align-items: center; padding: 34px 0; border-top: 1px solid rgba(241,227,204,.12); }
-  .face:nth-child(even) { grid-template-columns: 1fr 340px; }
-  .face:nth-child(even) .face-img { order: 2; }
-  .face-img { position: relative; }
-  .face-img::before { content: ""; position: absolute; inset: 22% 8%; border-radius: 50%; background: radial-gradient(circle, rgba(242,179,61,.22), transparent 70%); }
-  .face-img img { position: relative; width: 340px; }
-  .face h3 { font-stretch: 112%; font-weight: 800; font-size: 34px; margin: 0 0 6px; line-height: 1.1; }
-  .face p { margin: 0 0 18px; max-width: 34em; color: #D3DCEC; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
-  .tags li { font-size: 15px; padding: 5px 12px; border-radius: 999px; border: 1.5px solid rgba(241,227,204,.25); }
-  .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; }
-  .status.live { background: var(--lcd); color: var(--ink); }
-  .status.beta { background: rgba(242,179,61,.16); color: var(--gold); }
-  .face a.more { font-weight: 700; color: var(--gold); text-underline-offset: 4px; }
-  @media (max-width: 760px) {
-    .face, .face:nth-child(even) { grid-template-columns: 1fr; gap: 10px; }
-    .face:nth-child(even) .face-img { order: 0; }
-    .face-img img { width: 260px; margin: 0 auto; }
+  /* picker: every face at a glance */
+  .picker { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 0 0 32px; }
+  .picker a { text-decoration: none; text-align: center; border-radius: 14px; padding: 8px 4px 12px; transition: background .2s; }
+  .picker a:hover { background: var(--panel); }
+  .picker img { width: 100%; aspect-ratio: 600/750; object-fit: cover; object-position: center 50%; clip-path: inset(18% 0 18% 0); margin: -9% 0; }
+  .picker span { display: block; font-size: 14px; font-weight: 650; color: var(--body); }
+  @media (max-width: 860px) { .picker { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px 24px; padding: 0 16px; }
+    .picker a { flex: 0 0 104px; scroll-snap-align: start; } }
+
+  /* groups and faces */
+  .group { padding-top: 40px; }
+  .group-title { font-stretch: 125%; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 6px; }
+  .group-intro { color: var(--muted); margin: 0 0 8px; }
+  .face { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; padding: 40px 0; border-top: 1px solid var(--line); }
+  .face:nth-of-type(even) .face-art { order: 2; }
+  .face-art { position: relative; display: grid; justify-items: center; }
+  .face-art::before { content: ""; position: absolute; inset: 8% 14% 30%; border-radius: 50%; background: radial-gradient(circle, rgba(242,179,61,.16), transparent 68%); }
+  .watch { position: relative; width: min(380px, 100%); }
+  .variants { position: relative; display: flex; gap: 18px; justify-content: center; margin-top: -10px; }
+  .variants figure { margin: 0; width: 96px; text-align: center; }
+  .variants img { width: 96px; height: 96px; border-radius: 50%; box-shadow: 0 0 0 3px #1F3456, 0 8px 20px rgba(0,0,0,.35); }
+  .variants figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.25; }
+  .kind { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .face h4 { font-stretch: 118%; font-weight: 820; font-size: clamp(32px, 3.6vw, 44px); margin: 4px 0 8px; line-height: 1.05; }
+  .tagline { font-size: 20px; color: var(--cream); margin: 0 0 16px; max-width: 30em; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+  .pill { font-size: 13.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px; }
+  .pill.ed { background: var(--lcd); color: var(--ink); }
+  .pill.live { background: rgba(200,214,174,.14); color: var(--lcd); }
+  .pill.soon { background: rgba(242,179,61,.15); color: var(--gold); }
+  .points { margin: 0 0 16px; padding: 0; list-style: none; color: var(--body); }
+  .points li { padding-left: 22px; position: relative; margin: 0 0 6px; }
+  .points li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 4px; background: var(--s2); border-radius: 2px; }
+  .pro { font-size: 15.5px; color: var(--muted); margin: 0 0 22px; max-width: 34em; }
+  .pro b { color: var(--gold); margin-right: 4px; }
+  @media (max-width: 860px) {
+    .face { grid-template-columns: 1fr; gap: 18px; padding: 32px 0; }
+    .face:nth-of-type(even) .face-art { order: 0; }
+    .watch { width: min(280px, 78%); }
+    .variants { gap: 12px; } .variants figure, .variants img { width: 78px; } .variants img { height: 78px; }
+    .face-copy .btn { width: 100%; }
   }
 
-  /* LCD panel: Lite vs Pro */
-  .lcd-sec { background: var(--deep); }
-  .panel {
-    background: var(--lcd); color: var(--ink); border-radius: 22px; padding: 44px;
-    box-shadow: inset 0 0 0 6px #A9B98D, inset 0 10px 30px rgba(0,0,0,.18), 0 20px 60px rgba(0,0,0,.4);
-  }
+  /* free vs pro */
+  .fp { background: var(--deep); }
+  .panel { background: var(--lcd); color: var(--ink); border-radius: 22px; padding: 48px;
+           box-shadow: inset 0 0 0 6px #A9B98D, inset 0 10px 30px rgba(0,0,0,.18), 0 20px 60px rgba(0,0,0,.4); }
   .panel h2 { color: var(--ink); }
-  .panel .intro { color: #3E4B33; margin-bottom: 34px; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-  .cols h3 { font-stretch: 112%; font-size: 26px; margin: 0 0 4px; }
-  .cols .price { font-weight: 700; margin: 0 0 14px; color: #3E4B33; }
-  .cols ul { margin: 0; padding-left: 20px; }
-  .cols li { margin: 0 0 6px; }
-  .panel .btn { margin-top: 26px; }
-  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } .panel { padding: 28px 22px; } }
+  .panel .intro { color: #3E4B33; margin-bottom: 30px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .col { background: rgba(255,255,255,.28); border-radius: 14px; padding: 26px 26px 20px; }
+  .col h3 { font-stretch: 118%; font-size: 26px; margin: 0 0 2px; }
+  .col .sub { font-weight: 700; color: #3E4B33; margin: 0 0 12px; }
+  .col ul { margin: 0; padding-left: 20px; }
+  .col li { margin: 0 0 6px; }
+  .promise { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 26px 0 0; padding: 0; list-style: none; font-weight: 700; }
+  .promise li::before { content: "✓"; margin-right: 8px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } .panel { padding: 26px 18px; } .col { padding: 20px 18px 14px; } }
 
-  /* install steps: a real sequence, so it is numbered */
+  /* install */
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; counter-reset: s; padding: 0; list-style: none; margin: 0; }
   .steps li { counter-increment: s; }
-  .steps li::before {
-    content: counter(s); display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 16px;
-    background: var(--lcd); color: var(--ink); border-radius: 10px; font-weight: 850; font-size: 28px; font-stretch: 125%;
-  }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 16px;
+    background: var(--lcd); color: var(--ink); border-radius: 10px; font-weight: 850; font-size: 28px; font-stretch: 125%; }
   .steps h3 { font-size: 22px; margin: 0 0 6px; }
-  .steps p { margin: 0; color: #D3DCEC; }
-  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+  .steps p { margin: 0; color: var(--body); }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; gap: 26px; } }
 
   /* faq */
-  details { border-top: 1px solid rgba(241,227,204,.15); padding: 20px 0; max-width: 820px; }
-  details:last-of-type { border-bottom: 1px solid rgba(241,227,204,.15); }
-  summary { cursor: pointer; font-weight: 700; font-size: 20px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; }
+  details { border-top: 1px solid var(--line); padding: 18px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 700; font-size: 19px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: "+"; color: var(--gold); font-size: 26px; line-height: 1; }
   details[open] summary::after { content: "–"; }
-  details p { margin: 12px 0 0; color: #D3DCEC; max-width: 44em; }
+  details p { margin: 12px 0 0; color: var(--body); }
+  @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; gap: 10px; } }
 
-  /* beta call */
-  .beta { text-align: center; }
-  .beta h2 { margin-bottom: 12px; }
-  .beta .intro { margin: 0 auto 30px; }
-  .beta .ctas { justify-content: center; }
+  /* support */
+  .support { background: var(--panel); border-radius: 22px; padding: 44px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; align-items: center; }
+  .support h2 { margin-bottom: 10px; }
+  .support p { color: var(--body); margin: 0; }
+  .support .mail { font-size: clamp(18px, 2.4vw, 24px); font-weight: 750; color: var(--gold); word-break: break-all; display: block; margin: 0 0 14px; }
+  @media (max-width: 760px) { .support { grid-template-columns: 1fr; padding: 28px 20px; } .support .btn { width: 100%; } }
 
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   footer { background: var(--deep); padding: 0 0 40px; font-size: 15px; color: var(--muted); }
-  footer .band { height: 28px; margin-bottom: 40px; }
+  footer .stripes { height: 24px; margin-bottom: 36px; }
   footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
-  footer img { width: 150px; }
-  footer p { margin: 18px 0 0; max-width: 60em; font-size: 13px; opacity: .8; }
-  /* one opening moment: the sunset band sweeps in, then the watches rise into it */
-  @media (prefers-reduced-motion: no-preference) {
-    .hero .band i { transform-origin: right; animation: sweep .9s cubic-bezier(.2,.7,.2,1) both; }
-    .hero .band i:nth-child(2) { animation-delay: .08s; }
-    .hero .band i:nth-child(3) { animation-delay: .16s; }
-    .hero .band i:nth-child(4) { animation-delay: .24s; }
-    .hero-art img { animation: rise 1s .35s cubic-bezier(.2,.7,.2,1) both; }
-    @keyframes sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-    @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
-  }
+  footer img { width: 140px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+  footer nav a { text-decoration: none; }
+  footer p { margin: 22px 0 0; max-width: 62em; font-size: 13px; opacity: .8; }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="band" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="stripes" aria-hidden="true"></div>
+<header class="bar">
   <div class="wrap">
-    <div class="top">
-      <a href="/"><img src="logo.svg" width="674" height="182" alt="RetroLCD"></a>
-      <nav aria-label="Main">
-        <a href="#faces">Watch faces</a>
-        <a href="#lite-pro">Lite and Pro</a>
-        <a href="#install">Install</a>
-        <a href="#faq">Questions</a>
-      </nav>
-    </div>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <h1>Your Garmin, back in 1983.</h1>
-        <p class="lede">Seven-segment digits, sunset stripes and backlit LCD panels, rebuilt for fēnix, epix, Forerunner and Venu AMOLED screens. With the heart rate, weather and Body Battery you check every day.</p>
-        <div class="ctas">
-          <a class="btn" href="https://apps.garmin.com/apps/710d18d2-56f3-46cf-a6a4-5957e4888141" rel="noopener">Get Retro LCD Lite free</a>
-          <a class="btn btn-quiet" href="#faces">See all the faces</a>
-        </div>
-        <p class="fine">Retro LCD Lite is free on the Garmin Connect IQ Store, no trial or unlock code. Six more faces are in beta.</p>
-      </div>
-      <div class="hero-art">
-        <img src="img/hero.webp" width="1100" height="900" alt="Three Garmin-style watches wearing RetroLCD faces: Retro LCD with sunset stripes, Big LCD in amber, and Cockpit with coloured gauges">
-      </div>
-    </div>
+    <a class="logo" href="/"><img src="logo.svg" width="674" height="182" alt="Retro LCD"></a>
+    <nav aria-label="Main">
+      <a href="#faces">Collection</a>
+      <a href="#free-pro">Free and Pro</a>
+      <a href="#install">Install</a>
+      <a href="#faq">Questions</a>
+      <a href="#support">Support</a>
+    </nav>
+    <a class="btn" href="#faces">Browse faces</a>
   </div>
 </header>
+
+<div class="hero">
+  <div class="wrap hero-copy">
+    <span class="eyebrow">Garmin AMOLED watch faces</span>
+    <h1>Your Garmin, back in 1983.</h1>
+    <p class="lede">Eleven watch faces and a weather app for round AMOLED fēnix, epix, Forerunner and Venu watches. Segment digits, goal rings, big readable type. Every reading is free.</p>
+    <div class="ctas">
+      <a class="btn" href="https://apps.garmin.com/apps/710d18d2-56f3-46cf-a6a4-5957e4888141" rel="noopener">Get Retro LCD Lite free</a>
+      <a class="btn btn-quiet" href="#faces">See all 12 designs</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="img/hero-lineup.webp" width="1400" height="576" alt="Five Retro LCD faces on round watches: Diver, Big LCD, Retro LCD, Quad Achievements and Cockpit" fetchpriority="high">
+  </div>
+  <div class="wrap">
+    <ul class="trust">
+      <li>All the data is free</li>
+      <li>No trials, no unlock codes</li>
+      <li>AMOLED-friendly always-on</li>
+      <li>Made for 454 and 466 px AMOLED screens</li>
+    </ul>
+  </div>
+</div>
 
 <main>
 <section id="faces">
   <div class="wrap">
-    <h2>The faces</h2>
-    <p class="intro">Every face has swappable fields, colour themes and a battery-friendly always-on mode that is safe for AMOLED screens. Tap a field on touch watches to open Garmin's own screen for it.</p>
+    <h2>The collection</h2>
+    <p class="intro">Each one has its own name and look. The faces all have swappable fields, a dim always-on mode that moves every minute to protect AMOLED screens, and tap-to-open fields on touch watches.</p>
+    <nav class="picker" aria-label="Jump to a design"><a href="#retro-lcd"><img src="img/faces/retro-lcd.webp" width="600" height="750" alt="" loading="lazy"><span>Retro LCD</span></a><a href="#alarm-chrono"><img src="img/faces/alarm-chrono.webp" width="600" height="750" alt="" loading="lazy"><span>Alarm Chrono</span></a><a href="#big-lcd"><img src="img/faces/big-lcd.webp" width="600" height="750" alt="" loading="lazy"><span>Big LCD</span></a><a href="#lima-charlie"><img src="img/faces/lima-charlie.webp" width="600" height="750" alt="" loading="lazy"><span>Lima Charlie</span></a><a href="#quad-achievements"><img src="img/faces/quad-achievements.webp" width="600" height="750" alt="" loading="lazy"><span>Quad Achievements</span></a><a href="#cockpit"><img src="img/faces/cockpit.webp" width="600" height="750" alt="" loading="lazy"><span>Cockpit</span></a><a href="#goal-bars"><img src="img/faces/goal-bars.webp" width="600" height="750" alt="" loading="lazy"><span>Goal Bars</span></a><a href="#full-circle"><img src="img/faces/full-circle.webp" width="600" height="750" alt="" loading="lazy"><span>Full Circle</span></a><a href="#clear-view"><img src="img/faces/clear-view.webp" width="600" height="750" alt="" loading="lazy"><span>Clear View</span></a><a href="#big-weather"><img src="img/faces/big-weather.webp" width="600" height="750" alt="" loading="lazy"><span>Big Weather</span></a><a href="#meridian"><img src="img/faces/meridian.webp" width="600" height="750" alt="" loading="lazy"><span>Meridian</span></a><a href="#diver"><img src="img/faces/diver.webp" width="600" height="750" alt="" loading="lazy"><span>Diver</span></a></nav>
 
-    <div class="list">
-      <article class="face">
-        <div class="face-img"><img src="img/retro-lcd.webp" width="510" height="595" alt="Retro LCD face: green LCD panel over orange and yellow sunset stripes" loading="lazy"></div>
-        <div>
-          <span class="status live">Free on the store</span>
-          <h3>Retro LCD</h3>
-          <p>The one that started it: a green segment display floating over 70s sunset stripes. Heart rate, date, weather and battery, all in one look.</p>
-          <ul class="tags"><li>3 themes in Lite</li><li>Weather</li><li>12/24-hour</li><li>Charging readout</li></ul>
-          <a class="more" href="https://apps.garmin.com/apps/710d18d2-56f3-46cf-a6a4-5957e4888141" rel="noopener">Get Retro LCD Lite</a>
+    <div class="group" id="g-lcd">
+      <h3 class="group-title">LCD classics</h3>
+      <p class="group-intro">Segment digits and backlit panels, the way digital watches looked when they were new.</p>
+      <article class="face" id="retro-lcd" aria-labelledby="retro-lcd-name">
+        <div class="face-art">
+          <img class="watch" src="img/faces/retro-lcd.webp" width="600" height="750" loading="lazy" alt="Retro LCD on a round watch">
+          <div class="variants"><figure><img src="img/faces/retro-lcd-v1.webp" width="200" height="200" loading="lazy" alt="Retro LCD: Amber LCD"><figcaption>Amber LCD</figcaption></figure><figure><img src="img/faces/retro-lcd-v2.webp" width="200" height="200" loading="lazy" alt="Retro LCD: Monochrome"><figcaption>Monochrome</figcaption></figure><figure><img src="img/faces/retro-lcd-v3.webp" width="200" height="200" loading="lazy" alt="Retro LCD: 24-hour"><figcaption>24-hour</figcaption></figure></div>
+        </div>
+        <div class="face-copy">
+          <span class="kind">Watch face</span>
+          <h4 id="retro-lcd-name">Retro LCD</h4>
+          <p class="tagline">The one that started it: a green segment display floating over 70s sunset stripes.</p>
+          <div class="pills"><span class="pill ed">Free + Pro</span><span class="pill live">On the Connect IQ Store</span></div>
+          <ul class="points"><li>Heart rate, weather, battery and date at a glance</li><li>Pick what each area shows, plus status icons and an HR graph</li><li>Sunset, Amber LCD and Monochrome themes in the free Lite edition</li></ul>
+          <p class="pro"><b>Pro</b> adds more themes, your own stripe and panel colours, a night theme, digit styles and Big or Giant time.</p>
+          <a class="btn" href="https://apps.garmin.com/apps/710d18d2-56f3-46cf-a6a4-5957e4888141" rel="noopener">Get Retro LCD Lite free<span class="sr"> on the Connect IQ Store</span></a>
         </div>
       </article>
-
-      <article class="face">
-        <div class="face-img"><img src="img/big-lcd.webp" width="510" height="595" alt="Big LCD face: a full-screen grey-green LCD with huge digits, weather, three ring gauges and a heart-rate graph" loading="lazy"></div>
-        <div>
-          <span class="status beta">In beta</span>
-          <h3>Big LCD</h3>
-          <p>Your whole screen becomes a backlit digital-watch LCD. Huge time, weather, sunrise and sunset, three ring gauges and a 4-hour graph you tap to switch.</p>
-          <ul class="tags"><li>7 LCD colours</li><li>Zone-coloured rings</li><li>Battery days left</li></ul>
-          <a class="more" href="mailto:retrolcd@agentmail.to?subject=Beta%3A%20Big%20LCD&amp;body=My%20watch%20model%3A%20">Join the Big LCD beta</a>
+      <article class="face" id="alarm-chrono" aria-labelledby="alarm-chrono-name">
+        <div class="face-art">
+          <img class="watch" src="img/faces/alarm-chrono.webp" width="600" height="750" loading="lazy" alt="Alarm Chrono on a round watch">
+          <div class="variants"><figure><img src="img/faces/alarm-chrono-v1.webp" width="200" height="200" loading="lazy" alt="Alarm Chrono: Seconds ring"><figcaption>Seconds ring</figcaption></figure><figure><img src="img/faces/alarm-chrono-v2.webp" width="200" height="200" loading="lazy" alt="Alarm Chrono: 24-hour"><figcaption>24-hour</figcaption></figure><figure><img src="img/faces/alarm-chrono-v3.webp" width="200" height="200" loading="lazy" alt="Alarm Chrono: Status icons"><figcaption>Status icons</figcaption></figure></div>
+        </div>
+        <div class="face-copy">
+          <span class="kind">Watch face</span>
+          <h4 id="alarm-chrono-name">Alarm Chrono</h4>
+          <p class="tagline">The 1980s alarm-chronograph, with a printed faceplate and a label beside every real button.</p>
+          <div class="pills"><span class="pill ed">Free</span><span class="pill live">On the Connect IQ Store</span></div>
+          <ul class="points"><li>Big seven-segment time with seconds, day and boxed date</li><li>Three bottom cells you choose from 15 readings</li><li>Status icons that light only when they&#x27;re on</li></ul>
+          <p class="pro"><b>Free</b> Every option included.</p>
+          <a class="btn" href="https://apps.garmin.com/apps/f293aeb0-625d-40a9-8db0-67067121ea98" rel="noopener">Get Alarm Chrono free<span class="sr"> on the Connect IQ Store</span></a>
         </div>
       </article>
-
-      <article class="face">
-        <div class="face-img"><img src="img/cockpit.webp" width="510" height="595" alt="Cockpit face: five coloured gauges around a large white time and a heart-rate graph" loading="lazy"></div>
-        <div>
-          <span class="status beta">In beta</span>
-          <h3>Cockpit</h3>
-          <p>An instrument panel for your day. Five gauges coloured by your own zones, a zone-coloured heart-rate graph and a seconds ring around the edge.</p>
-          <ul class="tags"><li>Body Battery</li><li>Sleep score</li><li>Your HR zones</li><li>9 themes</li></ul>
-          <a class="more" href="mailto:retrolcd@agentmail.to?subject=Beta%3A%20Cockpit&amp;body=My%20watch%20model%3A%20">Join the Cockpit beta</a>
+      <article class="face" id="big-lcd" aria-labelledby="big-lcd-name">
+        <div class="face-art">
+          <img class="watch" src="img/faces/big-lcd.webp" width="600" height="750" loading="lazy" alt="Big LCD on a round watch">
+          <div class="variants"><figure><img src="img/faces/big-lcd-v1.webp" width="200" height="200" loading="lazy" alt="Big LCD: Negative amber"><figcaption>Negative amber</figcaption></figure><figure><img src="img/faces/big-lcd-v2.webp" width="200" height="200" loading="lazy" alt="Big LCD: Blue backlight"><figcaption>Blue backlight</figcaption></figure><figure><img src="img/faces/big-lcd-v3.webp" width="200" height="200" loading="lazy" alt="Big LCD: Negative green"><figcaption>Negative green</figcaption></figure></div>
+        </div>
+        <div class="face-copy">
+          <span class="kind">Watch face</span>
+          <h4 id="big-lcd-name">Big LCD</h4>
+          <p class="tagline">Your whole screen becomes a backlit digital-watch LCD.</p>
+          <div class="pills"><span class="pill ed">Free + Pro</span><span class="pill soon">Coming soon</span></div>
+          <ul class="points"><li>Huge time, weather, sunrise and sunset, alarm</li><li>Three ring gauges and a 4-hour graph you tap to switch</li><li>Battery days left in the status bar</li></ul>
+          <p class="pro"><b>Pro</b> adds the other LCD colours, including AMOLED-saving negative panels.</p>
+          <a class="btn btn-quiet" href="mailto:retrolcd@agentmail.to?subject=Tell%20me%20when%20Big%20LCD%20is%20out&amp;body=My%20watch%20model%3A%20">Email me when it's out</a>
         </div>
       </article>
-
-      <article class="face">
-        <div class="face-img"><img src="img/goal-bars.webp" width="510" height="595" alt="Goal Bars face: big time over three thick coloured goal bars, with a battery gauge on the left" loading="lazy"></div>
-        <div>
-          <span class="status beta">In beta</span>
-          <h3>Goal Bars</h3>
-          <p>A big, plain time over three thick goal bars. Hit a goal and the bar lights up with a tick, and it keeps counting past 100%.</p>
-          <ul class="tags"><li>3 goal bars</li><li>8 themes</li><li>Days-of-the-week row</li></ul>
-          <a class="more" href="mailto:retrolcd@agentmail.to?subject=Beta%3A%20Goal%20Bars&amp;body=My%20watch%20model%3A%20">Join the Goal Bars beta</a>
+      <article class="face" id="lima-charlie" aria-labelledby="lima-charlie-name">
+        <div class="face-art">
+          <img class="watch" src="img/faces/lima-charlie.webp" width="600" height="750" loading="lazy" alt="Lima Charlie on a round watch">
+          <div class="variants"><figure><img src="img/faces/lima-charlie-v1.webp" width="200" height="200" loading="lazy" alt="Lima Charlie: Steel"><figcaption>Steel</figcaption></figure><figure><img src="img/faces/lima-charlie-v2.webp" width="200" height="200" loading="lazy" alt="Lima Charlie: Woodland"><figcaption>Woodland</figcaption></figure><figure><img src="img/faces/lima-charlie-v3.webp" width="200" height="200" loading="lazy" alt="Lima Charlie: Desert"><figcaption>Desert</figcaption></figure></div>
+        </div>
+        <div class="face-copy">
+          <span class="kind">Watch face</span>
+          <h4 id="lima-charlie-name">Lima Charlie</h4>
+          <p class="tagline">Loud and clear. A rugged tactical LCD with every reading in its own window.</p>
+          <div class="pills"><span class="pill ed">Free + Pro</span><span class="pill soon">Coming soon</span></div>
+          <ul class="points"><li>MGRS grid, lat and long, wind compass</li><li>Moon phase and second time zone</li><li>Day tab, sunrise and sunset, battery bar</li></ul>
+          <p class="pro"><b>Pro</b> adds camo, steel and olive dials, more LCD colours and a night-vision red mode.</p>
+          <a class="btn btn-quiet" href="mailto:retrolcd@agentmail.to?subject=Tell%20me%20when%20Lima%20Charlie%20is%20out&amp;body=My%20watch%20model%3A%20">Email me when it's out</a>
         </div>
       </article>
-
-      <article class="face">
-        <div class="face-img"><img src="img/quad-achievements.webp" width="510" height="595" alt="Quad Achievements face: four colourful goal arcs around the time" loading="lazy"></div>
-        <div>
-          <span class="status beta">In beta</span>
-          <h3>Quad Achievements</h3>
-          <p>Four goal arcs around a crisp time, one per corner. Each fills as you go and turns into a tick badge when it's done.</p>
-          <ul class="tags"><li>4 goal arcs</li><li>8 themes</li><li>3 centre fields</li></ul>
-          <a class="more" href="mailto:retrolcd@agentmail.to?subject=Beta%3A%20Quad%20Achievements&amp;body=My%20watch%20model%3A%20">Join the Quad Achievements beta</a>
+    </div>
+    <div class="group" id="g-data">
+      <h3 class="group-title">Goals and data</h3>
+      <p class="group-intro">Rings, gauges and bars for people who check their numbers all day.</p>
+      <article class="face" id="quad-achievements" aria-labelledby="quad-achievements-name">
+        <div class="face-art">
+          <img class="watch" src="img/faces/quad-achievements.webp" width="600" height="750" loading="lazy" alt="Quad Achievements on a round watch">
+          <div class="variants"><figure><img src="img/faces/quad-achievements-v1.webp" width="200" height="200" loading="lazy" alt="Quad Achievements: Neon, all done"><figcaption>Neon, all done</figcaption></figure><figure><img src="img/faces/quad-achievements-v2.webp" width="200" height="200" loading="lazy" alt="Quad Achievements: Sunset"><figcaption>Sunset</figcaption></figure><figure><img src="img/faces/quad-achievements-v3.webp" width="200" height="200" loading="lazy" alt="Quad Achievements: Always-on"><figcaption>Always-on</figcaption></figure></div>
+        </div>
+        <div class="face-copy">
+          <span class="kind">Watch face</span>
+          <h4 id="quad-achievements-name">Quad Achievements</h4>
+          <p class="tagline">Four goal arcs around a big, crisp time. Close them all.</p>
+          <div class="pills"><span class="pill ed">Free + Pro</span><span class="pill soon">Coming soon</span></div>
+          <ul class="points"><li>Steps, floors, intensity, Body Battery and more</li><li>A tick badge when a goal is done</li><li>Tap a goal to open Garmin&#x27;s own screen for it</li></ul>
+          <p class="pro"><b>Pro</b> adds themes and your own colour for each arc.</p>
+          <a class="btn btn-quiet" href="mailto:retrolcd@agentmail.to?subject=Tell%20me%20when%20Quad%20Achievements%20is%20out&amp;body=My%20watch%20model%3A%20">Email me when it's out</a>
         </div>
       </article>
-
-      <article class="face">
-        <div class="face-img"><img src="img/lima-charlie.webp" width="510" height="595" alt="Lima Charlie face: olive tactical dial with blue LCD windows for time, weather and data" loading="lazy"></div>
-        <div>
-          <span class="status beta">In beta</span>
-          <h3>Lima Charlie</h3>
-          <p>Loud and clear. A rugged tactical LCD with every reading in its own window, a night-vision red mode, MGRS grid position and moon phase.</p>
-          <ul class="tags"><li>Night vision</li><li>MGRS grid</li><li>Camo dials</li><li>2nd time zone</li></ul>
-          <a class="more" href="mailto:retrolcd@agentmail.to?subject=Beta%3A%20Lima%20Charlie&amp;body=My%20watch%20model%3A%20">Join the Lima Charlie beta</a>
+      <article class="face" id="cockpit" aria-labelledby="cockpit-name">
+        <div class="face-art">
+          <img class="watch" src="img/faces/cockpit.webp" width="600" height="750" loading="lazy" alt="Cockpit on a round watch">
+          <div class="variants"><figure><img src="img/faces/cockpit-v1.webp" width="200" height="200" loading="lazy" alt="Cockpit: Ice blue"><figcaption>Ice blue</figcaption></figure><figure><img src="img/faces/cockpit-v2.webp" width="200" height="200" loading="lazy" alt="Cockpit: Lime"><figcaption>Lime</figcaption></figure><figure><img src="img/faces/cockpit-v3.webp" width="200" height="200" loading="lazy" alt="Cockpit: Crimson"><figcaption>Crimson</figcaption></figure></div>
+        </div>
+        <div class="face-copy">
+          <span class="kind">Watch face</span>
+          <h4 id="cockpit-name">Cockpit</h4>
+          <p class="tagline">An instrument panel for your day: five gauges and a live heart-rate graph.</p>
+          <div class="pills"><span class="pill ed">Free + Pro</span><span class="pill soon">Coming soon</span></div>
+          <ul class="points"><li>Body Battery, sleep, heart rate, steps, stress</li><li>Gauges and graph coloured by your own HR zones</li><li>Tap any gauge to open Garmin&#x27;s screen</li></ul>
+          <p class="pro"><b>Pro</b> adds colour themes, accents and gauge colours.</p>
+          <a class="btn btn-quiet" href="mailto:retrolcd@agentmail.to?subject=Tell%20me%20when%20Cockpit%20is%20out&amp;body=My%20watch%20model%3A%20">Email me when it's out</a>
         </div>
       </article>
-
-      <article class="face">
-        <div class="face-img"><img src="img/alarm-chrono.webp" width="510" height="595" alt="Alarm Chrono face: a 1980s alarm-chronograph LCD with button labels around the edge" loading="lazy"></div>
-        <div>
-          <span class="status beta">In beta</span>
-          <h3>Alarm Chrono</h3>
-          <p>The alarm-chronograph you had in 1985, with labels for your watch's real buttons and three data fields along the bottom.</p>
-          <ul class="tags"><li>Classic LCD</li><li>Seconds ring</li><li>5-button watches</li></ul>
-          <a class="more" href="mailto:retrolcd@agentmail.to?subject=Beta%3A%20Alarm%20Chrono&amp;body=My%20watch%20model%3A%20">Join the Alarm Chrono beta</a>
+      <article class="face" id="goal-bars" aria-labelledby="goal-bars-name">
+        <div class="face-art">
+          <img class="watch" src="img/faces/goal-bars.webp" width="600" height="750" loading="lazy" alt="Goal Bars on a round watch">
+          <div class="variants"><figure><img src="img/faces/goal-bars-v1.webp" width="200" height="200" loading="lazy" alt="Goal Bars: Gold"><figcaption>Gold</figcaption></figure><figure><img src="img/faces/goal-bars-v2.webp" width="200" height="200" loading="lazy" alt="Goal Bars: Neon"><figcaption>Neon</figcaption></figure><figure><img src="img/faces/goal-bars-v3.webp" width="200" height="200" loading="lazy" alt="Goal Bars: Candy"><figcaption>Candy</figcaption></figure></div>
+        </div>
+        <div class="face-copy">
+          <span class="kind">Watch face</span>
+          <h4 id="goal-bars-name">Goal Bars</h4>
+          <p class="tagline">A big, plain time over three thick goal bars. Easy to read, easy to love.</p>
+          <div class="pills"><span class="pill ed">Free + Pro</span><span class="pill soon">Coming soon</span></div>
+          <ul class="points"><li>Three goals you pick, with a tick at 100%</li><li>Tall battery gauge and a days-of-the-week row</li><li>Status icons for notifications, Bluetooth and alarms</li></ul>
+          <p class="pro"><b>Pro</b> adds themes and your own colour for each bar.</p>
+          <a class="btn btn-quiet" href="mailto:retrolcd@agentmail.to?subject=Tell%20me%20when%20Goal%20Bars%20is%20out&amp;body=My%20watch%20model%3A%20">Email me when it's out</a>
+        </div>
+      </article>
+      <article class="face" id="full-circle" aria-labelledby="full-circle-name">
+        <div class="face-art">
+          <img class="watch" src="img/faces/full-circle.webp" width="600" height="750" loading="lazy" alt="Full Circle on a round watch">
+          <div class="variants"><figure><img src="img/faces/full-circle-v1.webp" width="200" height="200" loading="lazy" alt="Full Circle: All goals hit"><figcaption>All goals hit</figcaption></figure><figure><img src="img/faces/full-circle-v2.webp" width="200" height="200" loading="lazy" alt="Full Circle: Always-on"><figcaption>Always-on</figcaption></figure></div>
+        </div>
+        <div class="face-copy">
+          <span class="kind">Watch face</span>
+          <h4 id="full-circle-name">Full Circle</h4>
+          <p class="tagline">One ring, every goal. It only closes when you hit them all, then glows gold for the day.</p>
+          <div class="pills"><span class="pill ed">Free</span><span class="pill soon">Coming soon</span></div>
+          <ul class="points"><li>Steps, floors and intensity minutes share one ring</li><li>Weather, battery, notifications and heart rate inside</li><li>4-hour heart-rate graph</li></ul>
+          <p class="pro"><b>Free</b> Every option included.</p>
+          <a class="btn btn-quiet" href="mailto:retrolcd@agentmail.to?subject=Tell%20me%20when%20Full%20Circle%20is%20out&amp;body=My%20watch%20model%3A%20">Email me when it's out</a>
+        </div>
+      </article>
+    </div>
+    <div class="group" id="g-easy">
+      <h3 class="group-title">Easy to read</h3>
+      <p class="group-intro">Huge type, high contrast and nothing you don&#x27;t need.</p>
+      <article class="face" id="clear-view" aria-labelledby="clear-view-name">
+        <div class="face-art">
+          <img class="watch" src="img/faces/clear-view.webp" width="600" height="750" loading="lazy" alt="Clear View on a round watch">
+          <div class="variants"><figure><img src="img/faces/clear-view-v1.webp" width="200" height="200" loading="lazy" alt="Clear View: Yellow, 24-hour"><figcaption>Yellow, 24-hour</figcaption></figure><figure><img src="img/faces/clear-view-v2.webp" width="200" height="200" loading="lazy" alt="Clear View: Extra large"><figcaption>Extra large</figcaption></figure><figure><img src="img/faces/clear-view-v3.webp" width="200" height="200" loading="lazy" alt="Clear View: Low-vision font"><figcaption>Low-vision font</figcaption></figure></div>
+        </div>
+        <div class="face-copy">
+          <span class="kind">Watch face</span>
+          <h4 id="clear-view-name">Clear View</h4>
+          <p class="tagline">A large-print face for anyone who finds small numbers hard to read.</p>
+          <div class="pills"><span class="pill ed">Free</span><span class="pill live">On the Connect IQ Store</span></div>
+          <ul class="points"><li>The time as big as the screen allows, 11 fonts</li><li>Yellow-on-black theme and an Extra large mode</li><li>Battery turns yellow, then red, so you see it&#x27;s low without reading</li></ul>
+          <p class="pro"><b>Free</b> Every option included.</p>
+          <a class="btn" href="https://apps.garmin.com/apps/08bddefa-6458-41ab-923c-6434cf22999a" rel="noopener">Get Clear View free<span class="sr"> on the Connect IQ Store</span></a>
+        </div>
+      </article>
+      <article class="face" id="big-weather" aria-labelledby="big-weather-name">
+        <div class="face-art">
+          <img class="watch" src="img/faces/big-weather.webp" width="600" height="750" loading="lazy" alt="Big Weather on a round watch">
+          <div class="variants"><figure><img src="img/faces/big-weather-v1.webp" width="200" height="200" loading="lazy" alt="Big Weather: 3 days"><figcaption>3 days</figcaption></figure><figure><img src="img/faces/big-weather-v2.webp" width="200" height="200" loading="lazy" alt="Big Weather: Hourly"><figcaption>Hourly</figcaption></figure><figure><img src="img/faces/big-weather-v3.webp" width="200" height="200" loading="lazy" alt="Big Weather: Radar"><figcaption>Radar</figcaption></figure></div>
+        </div>
+        <div class="face-copy">
+          <span class="kind">Weather app</span>
+          <h4 id="big-weather-name">Big Weather</h4>
+          <p class="tagline">A large-print weather app and glance for your watch.</p>
+          <div class="pills"><span class="pill ed">Free</span><span class="pill soon">Coming soon</span></div>
+          <ul class="points"><li>Now, today, 3-day and scrollable hourly forecast</li><li>Radar map (US)</li><li>Big type you can read at arm&#x27;s length</li></ul>
+          <p class="pro"><b>Free</b> Every option included.</p>
+          <a class="btn btn-quiet" href="mailto:retrolcd@agentmail.to?subject=Tell%20me%20when%20Big%20Weather%20is%20out&amp;body=My%20watch%20model%3A%20">Email me when it's out</a>
+        </div>
+      </article>
+    </div>
+    <div class="group" id="g-analogue">
+      <h3 class="group-title">Analogue</h3>
+      <p class="group-intro">Hands, dials and a little LCD window, for when you want it to look like a watch.</p>
+      <article class="face" id="meridian" aria-labelledby="meridian-name">
+        <div class="face-art">
+          <img class="watch" src="img/faces/meridian.webp" width="600" height="750" loading="lazy" alt="Meridian on a round watch">
+          <div class="variants"><figure><img src="img/faces/meridian-v1.webp" width="200" height="200" loading="lazy" alt="Meridian: Three dials"><figcaption>Three dials</figcaption></figure><figure><img src="img/faces/meridian-v2.webp" width="200" height="200" loading="lazy" alt="Meridian: Small seconds"><figcaption>Small seconds</figcaption></figure></div>
+        </div>
+        <div class="face-copy">
+          <span class="kind">Watch face</span>
+          <h4 id="meridian-name">Meridian</h4>
+          <p class="tagline">A clean analogue dial with a date window, weather and your data, sharp enough for a suit.</p>
+          <div class="pills"><span class="pill ed">Free + Pro</span><span class="pill soon">Coming soon</span></div>
+          <ul class="points"><li>Data fields you choose, with weather as an icon</li><li>Day and date window at 3</li><li>Small seconds or clean layout</li></ul>
+          <p class="pro"><b>Pro</b> adds 10 dial colours including textured snow dials, hand styles, Roman numerals, a three-dial layout and saved looks.</p>
+          <a class="btn btn-quiet" href="mailto:retrolcd@agentmail.to?subject=Tell%20me%20when%20Meridian%20is%20out&amp;body=My%20watch%20model%3A%20">Email me when it's out</a>
+        </div>
+      </article>
+      <article class="face" id="diver" aria-labelledby="diver-name">
+        <div class="face-art">
+          <img class="watch" src="img/faces/diver.webp" width="600" height="750" loading="lazy" alt="Diver on a round watch">
+          <div class="variants"><figure><img src="img/faces/diver-v1.webp" width="200" height="200" loading="lazy" alt="Diver: Black"><figcaption>Black</figcaption></figure><figure><img src="img/faces/diver-v2.webp" width="200" height="200" loading="lazy" alt="Diver: Green"><figcaption>Green</figcaption></figure><figure><img src="img/faces/diver-v3.webp" width="200" height="200" loading="lazy" alt="Diver: Graphite"><figcaption>Graphite</figcaption></figure></div>
+        </div>
+        <div class="face-copy">
+          <span class="kind">Watch face</span>
+          <h4 id="diver-name">Diver</h4>
+          <p class="tagline">A 1990s ana-digi dive-style face, with a sunburst dial and an arched LCD window.</p>
+          <div class="pills"><span class="pill ed">Free</span><span class="pill soon">Coming soon</span></div>
+          <ul class="points"><li>Railroad minute track with an orange 0-15 scale</li><li>Four data fields you choose</li><li>Five dial colours and three trims, all free</li></ul>
+          <p class="pro"><b>Free</b> Every option included.</p>
+          <a class="btn btn-quiet" href="mailto:retrolcd@agentmail.to?subject=Tell%20me%20when%20Diver%20is%20out&amp;body=My%20watch%20model%3A%20">Email me when it's out</a>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="lite-pro" class="lcd-sec">
+<section id="free-pro" class="fp">
   <div class="wrap">
     <div class="panel">
-      <h2>Start free. Go Pro when you want more.</h2>
-      <p class="intro">Retro LCD Lite is free and yours to keep. Retro LCD Pro adds the rest, and Lite users help decide what goes in it.</p>
+      <h2>All the data is free. Pro is for looks.</h2>
+      <p class="intro">Every face has a free edition with every reading, graph and tap action. Some faces will also get a Pro edition with more colours and styles. That's the only difference. Pro editions aren't on sale yet.</p>
       <div class="cols">
-        <div>
-          <h3>Lite</h3>
-          <p class="price">Free</p>
+        <div class="col">
+          <h3>Free</h3>
+          <p class="sub">Every face, every reading</p>
           <ul>
-            <li>Sunset, Amber LCD and Monochrome themes</li>
-            <li>Heart rate, battery, weather, notifications, steps</li>
-            <li>Choose what each area shows</li>
-            <li>12/24-hour, seconds, three date formats</li>
-            <li>Low-power always-on display</li>
+            <li>All data fields, gauges, goals and graphs</li>
+            <li>Weather, heart rate, Body Battery, sleep, steps and more</li>
+            <li>Tap a field to open the matching Garmin screen (touch watches)</li>
+            <li>12/24-hour, date formats, units that follow your watch</li>
+            <li>Dim, AMOLED-friendly always-on mode</li>
           </ul>
         </div>
-        <div>
+        <div class="col">
           <h3>Pro</h3>
-          <p class="price">Coming soon</p>
+          <p class="sub">More looks, coming to some faces</p>
           <ul>
-            <li>More themes and your own stripe and panel colours</li>
-            <li>Night theme that switches at sunset</li>
-            <li>Six digit styles, Big and Giant time</li>
-            <li>24 data fields, status icons, heart-rate graph</li>
-            <li>Second time zone, sunrise and sunset, custom text</li>
+            <li>More themes and colour palettes</li>
+            <li>Extra dials: camo, steel, snow textures</li>
+            <li>Digit styles, Big and Giant time</li>
+            <li>Your own colours for bars, arcs and stripes</li>
+            <li>Saved looks (presets) on some faces</li>
           </ul>
         </div>
       </div>
-      <a class="btn" href="https://apps.garmin.com/apps/710d18d2-56f3-46cf-a6a4-5957e4888141" rel="noopener">Get Retro LCD Lite free</a>
+      <ul class="promise">
+        <li>No trials</li>
+        <li>No unlock codes</li>
+        <li>Pro paid through the Connect IQ Store, nothing else</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -340,7 +469,7 @@
     <h2>Install in a minute</h2>
     <p class="intro">You need the free Connect IQ Store app on your phone, paired with your watch.</p>
     <ol class="steps">
-      <li><h3>Open the store</h3><p>Tap "Get Retro LCD Lite free" on your phone, or search "RetroLCD" in the Connect IQ Store app.</p></li>
+      <li><h3>Open the store</h3><p>Tap a "free" button on this page from your phone, or search "RetroLCD" in the Connect IQ Store app.</p></li>
       <li><h3>Install</h3><p>Tap Install. Your watch downloads the face the next time it syncs with your phone.</p></li>
       <li><h3>Make it yours</h3><p>On the watch, hold Menu › Watch Face › Customize. Or change everything from Garmin Connect on your phone.</p></li>
     </ol>
@@ -348,50 +477,66 @@
 </section>
 
 <section id="faq">
-  <div class="wrap">
-    <h2>Questions</h2>
-    <details>
-      <summary>Which watches are supported?</summary>
-      <p>Round AMOLED Garmin watches with 454 or 466 pixel screens: fēnix 8 and 8 Pro AMOLED, fēnix 9 and 9 Pro (including inReach models), epix Pro 51mm, Forerunner 965, 970 and 570 47mm, MARQ Gen 3, D2 Mach 2, Descent Mk3 51mm, Venu 3, Venu 4 45mm and Approach S70 and S72 47mm. The store page always shows the exact list for each face.</p>
-    </details>
-    <details>
-      <summary>Will it drain my battery?</summary>
-      <p>They're built to be easy on it: the faces update once a minute, run no background services, and use a dim always-on mode that moves a little every minute to protect AMOLED screens from burn-in.</p>
-    </details>
-    <details>
-      <summary>Why can't I see the beta faces in the store?</summary>
-      <p>Garmin only shows a beta to the developer who uploaded it. Email us and we'll let you know the moment a face goes public, or send you a test build.</p>
-    </details>
-    <details>
-      <summary>Is there a trial or an unlock code?</summary>
-      <p>No. Free faces are fully free, and paid faces will be paid through Garmin's own store. No third-party payment apps.</p>
-    </details>
-    <details>
-      <summary>Something looks wrong on my watch. What do I do?</summary>
-      <p>Email <a href="mailto:retrolcd@agentmail.to">retrolcd@agentmail.to</a> with your watch model and, if you can, a photo. Every report gets read, and bugs we can reproduce get fixed first.</p>
-    </details>
+  <div class="wrap faq-grid">
+    <div>
+      <h2>Questions</h2>
+      <p class="intro">Something else? <a href="#support">Ask us</a>.</p>
+    </div>
+    <div>
+      <details>
+        <summary>Which watches are supported?</summary>
+        <p>Round AMOLED Garmin watches with 454 or 466 pixel screens: fēnix 8 and 8 Pro AMOLED, fēnix 9 and 9 Pro (including inReach models), epix Pro 51mm, Forerunner 965, 970 and 570 47mm, MARQ Gen 3, D2 Mach 2, Descent Mk3 51mm, Venu 3, Venu 4 45mm and Approach S70 and S72 47mm. The store page shows the exact list for each face.</p>
+      </details>
+      <details>
+        <summary>What do I get for free?</summary>
+        <p>All of the data: every field, gauge, goal, graph and tap action. Pro editions, on the faces that have them, add looks only: more themes, colours, dials and styles.</p>
+      </details>
+      <details>
+        <summary>Will it drain my battery?</summary>
+        <p>They're built to be easy on it: the faces update once a minute, run no background services, and use a dim always-on mode that moves a little every minute to protect AMOLED screens from burn-in.</p>
+      </details>
+      <details>
+        <summary>When are the "coming soon" faces out?</summary>
+        <p>They're in testing now. Tap "Email me when it's out" on any of them and we'll write once it's on the Connect IQ Store.</p>
+      </details>
+      <details>
+        <summary>Is there a trial or an unlock code?</summary>
+        <p>No. Free editions are free for good, and Pro editions are paid through Garmin's own store. No third-party payment apps.</p>
+      </details>
+      <details>
+        <summary>Something looks wrong on my watch. What do I do?</summary>
+        <p>Email <a href="mailto:retrolcd@agentmail.to">retrolcd@agentmail.to</a> with your watch model and, if you can, a photo. Every report gets read.</p>
+      </details>
+    </div>
   </div>
 </section>
 
-<section class="beta">
+<section id="support" style="padding-top:0">
   <div class="wrap">
-    <h2>Want the new faces first?</h2>
-    <p class="intro">Six more faces are in testing. Tell us your watch model and which ones you like, and help shape what ships next.</p>
-    <div class="ctas">
-      <a class="btn" href="mailto:retrolcd@agentmail.to?subject=Beta%20tester&amp;body=My%20watch%3A%20%0AFaces%20I%20want%20to%20try%3A%20">Become a beta tester</a>
+    <div class="support">
+      <div>
+        <h2>Need a hand?</h2>
+        <p>Questions, bugs or an idea for a face: send us a note with your watch model. A real person reads every email.</p>
+      </div>
+      <div>
+        <a class="mail" href="mailto:retrolcd@agentmail.to">retrolcd@agentmail.to</a>
+        <a class="btn" href="mailto:retrolcd@agentmail.to?subject=Retro%20LCD%20support&amp;body=My%20watch%20model%3A%20%0AFace%3A%20%0A">Email support</a>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="band" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="stripes" aria-hidden="true"></div>
   <div class="wrap">
     <div class="row">
-      <img src="logo.svg" width="674" height="182" alt="RetroLCD">
-      <a href="mailto:retrolcd@agentmail.to">retrolcd@agentmail.to</a>
+      <img src="logo.svg" width="674" height="182" alt="Retro LCD">
+      <nav aria-label="Footer">
+        <a href="#faces">Faces</a><a href="#free-pro">Free and Pro</a><a href="#install">Install</a><a href="#support">Support</a>
+      </nav>
     </div>
-    <p>RetroLCD is an independent developer, not affiliated with or endorsed by Garmin. Garmin, fēnix, epix, Forerunner, Venu and Connect IQ are trademarks of Garmin Ltd. or its subsidiaries. Watch images are illustrations; faces look slightly different on each watch.</p>
+    <p>Retro LCD is an independent developer, not affiliated with or endorsed by Garmin. Garmin, fēnix, epix, Forerunner, Venu and Connect IQ are trademarks of Garmin Ltd. or its subsidiaries. Watch cases are illustrations; faces are real renders and look slightly different on each watch.</p>
   </div>
 </footer>
 </body>

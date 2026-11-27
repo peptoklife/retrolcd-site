@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro LCD: watch faces for Garmin AMOLED watches</title>
+<meta name="description" content="{{COUNT}} watch faces for Garmin fēnix, epix, Forerunner and Venu AMOLED watches: segment LCDs, goal rings, large print and analogue dials. All the data is free; Pro editions sell looks only. No trials, no unlock codes.">
+<meta name="theme-color" content="#0E1B33">
+<meta property="og:title" content="Retro LCD: watch faces for Garmin AMOLED watches">
+<meta property="og:description" content="Segment LCDs, goal rings, large print and analogue dials. All the data is free. No trials, no unlock codes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://retrolcd.com/">
+<meta property="og:image" content="https://retrolcd.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://retrolcd.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0E1B33; --deep: #081120; --panel: #132544; --line: rgba(241,227,204,.12);
+    --cream: #F1E3CC; --gold: #F2B33D; --muted: #9AABC8; --body: #D3DCEC;
+    --lcd: #C8D6AE; --ink: #1D2617;
+    --s1: #FFD400; --s2: #FF8A00; --s3: #E0701A; --s4: #CC3F1C;
+    --wrap: 1180px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--navy); color: var(--cream); font-family: "Archivo", system-ui, sans-serif;
+         font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--s1); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+  @media (max-width: 600px) { .wrap { padding: 0 16px; } }
+  .stripes { height: 8px; background: linear-gradient(var(--s1) 0 25%, var(--s2) 25% 50%, var(--s3) 50% 75%, var(--s4) 75%); }
+
+  /* sticky bar */
+  .bar { position: sticky; top: 0; z-index: 20; background: rgba(14,27,51,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .bar .logo img { width: 132px; }
+  .bar nav { display: flex; gap: 24px; font-size: 15px; margin-left: auto; }
+  .bar nav a { text-decoration: none; color: var(--muted); }
+  .bar nav a:hover { color: var(--cream); }
+  .bar .btn { padding: 9px 16px; font-size: 15px; box-shadow: none; }
+  @media (max-width: 860px) { .bar nav { display: none; } .bar .btn { margin-left: auto; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--gold); color: var(--navy);
+         text-decoration: none; font-weight: 750; font-size: 17px; padding: 14px 22px; border-radius: 10px; box-shadow: 0 3px 0 #A86E10; }
+  .btn:hover { background: var(--s1); }
+  .btn-quiet { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 2px rgba(241,227,204,.3); }
+  .btn-quiet:hover { background: rgba(241,227,204,.08); }
+
+  /* hero */
+  .hero { position: relative; background: radial-gradient(90% 70% at 50% 72%, #23447A 0%, var(--navy) 58%, var(--deep) 100%); overflow: hidden; }
+  .hero-copy { text-align: center; padding: 72px 0 8px; position: relative; z-index: 2; }
+  .eyebrow { display: inline-block; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  h1 { font-stretch: 125%; font-weight: 850; line-height: .98; letter-spacing: -0.01em; font-size: clamp(40px, 7vw, 88px); margin: 0 auto 20px; max-width: 13em; }
+  .lede { font-size: clamp(18px, 2vw, 21px); color: var(--body); max-width: 34em; margin: 0 auto 28px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .hero-art { position: relative; margin: 36px auto 0; max-width: 1180px; }
+  .hero-art::before { content: ""; position: absolute; left: -10vw; right: -10vw; top: 52%; height: 32%; transform: translateY(-50%);
+    background: linear-gradient(var(--s1) 0 25%, var(--s2) 25% 50%, var(--s3) 50% 75%, var(--s4) 75%); }
+  .hero-art img { position: relative; width: 100%; }
+  .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; padding: 34px 0 44px; margin: 0; list-style: none; font-size: 15px; color: var(--body); position: relative; }
+  .trust li::before { content: "■"; color: var(--lcd); margin-right: 8px; font-size: 11px; vertical-align: 2px; }
+  @media (max-width: 600px) {
+    .hero-copy { padding-top: 44px; }
+    .hero-art { margin: 6px -16px 0; width: calc(100% + 32px); }
+    .hero-art img { width: 150%; max-width: none; margin-left: -25%; }
+    .trust { justify-content: flex-start; flex-direction: column; gap: 6px; padding-left: 4px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-art::before { transform-origin: center; animation: sweep 1s cubic-bezier(.2,.7,.2,1) both; }
+    .hero-art img { animation: rise 1s .3s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes sweep { from { transform: translateY(-50%) scaleX(0); } to { transform: translateY(-50%) scaleX(1); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+  }
+
+  section { padding: 96px 0; }
+  @media (max-width: 600px) { section { padding: 64px 0; } }
+  h2 { font-stretch: 125%; font-weight: 820; font-size: clamp(32px, 4.4vw, 54px); line-height: 1.03; margin: 0 0 14px; }
+  .intro { color: var(--muted); max-width: 38em; margin: 0 0 40px; font-size: 19px; }
+
+  /* picker: every face at a glance */
+  .picker { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 0 0 32px; }
+  .picker a { text-decoration: none; text-align: center; border-radius: 14px; padding: 8px 4px 12px; transition: background .2s; }
+  .picker a:hover { background: var(--panel); }
+  .picker img { width: 100%; aspect-ratio: 600/750; object-fit: cover; object-position: center 50%; clip-path: inset(18% 0 18% 0); margin: -9% 0; }
+  .picker span { display: block; font-size: 14px; font-weight: 650; color: var(--body); }
+  @media (max-width: 860px) { .picker { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px 24px; padding: 0 16px; }
+    .picker a { flex: 0 0 104px; scroll-snap-align: start; } }
+
+  /* groups and faces */
+  .group { padding-top: 40px; }
+  .group-title { font-stretch: 125%; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 6px; }
+  .group-intro { color: var(--muted); margin: 0 0 8px; }
+  .face { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; padding: 40px 0; border-top: 1px solid var(--line); }
+  .face:nth-of-type(even) .face-art { order: 2; }
+  .face-art { position: relative; display: grid; justify-items: center; }
+  .face-art::before { content: ""; position: absolute; inset: 8% 14% 30%; border-radius: 50%; background: radial-gradient(circle, rgba(242,179,61,.16), transparent 68%); }
+  .watch { position: relative; width: min(380px, 100%); }
+  .variants { position: relative; display: flex; gap: 18px; justify-content: center; margin-top: -10px; }
+  .variants figure { margin: 0; width: 96px; text-align: center; }
+  .variants img { width: 96px; height: 96px; border-radius: 50%; box-shadow: 0 0 0 3px #1F3456, 0 8px 20px rgba(0,0,0,.35); }
+  .variants figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.25; }
+  .kind { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .face h4 { font-stretch: 118%; font-weight: 820; font-size: clamp(32px, 3.6vw, 44px); margin: 4px 0 8px; line-height: 1.05; }
+  .tagline { font-size: 20px; color: var(--cream); margin: 0 0 16px; max-width: 30em; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+  .pill { font-size: 13.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px; }
+  .pill.ed { background: var(--lcd); color: var(--ink); }
+  .pill.live { background: rgba(200,214,174,.14); color: var(--lcd); }
+  .pill.soon { background: rgba(242,179,61,.15); color: var(--gold); }
+  .points { margin: 0 0 16px; padding: 0; list-style: none; color: var(--body); }
+  .points li { padding-left: 22px; position: relative; margin: 0 0 6px; }
+  .points li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 4px; background: var(--s2); border-radius: 2px; }
+  .pro { font-size: 15.5px; color: var(--muted); margin: 0 0 22px; max-width: 34em; }
+  .pro b { color: var(--gold); margin-right: 4px; }
+  @media (max-width: 860px) {
+    .face { grid-template-columns: 1fr; gap: 18px; padding: 32px 0; }
+    .face:nth-of-type(even) .face-art { order: 0; }
+    .watch { width: min(280px, 78%); }
+    .variants { gap: 12px; } .variants figure, .variants img { width: 78px; } .variants img { height: 78px; }
+    .face-copy .btn { width: 100%; }
+  }
+
+  /* free vs pro */
+  .fp { background: var(--deep); }
+  .panel { background: var(--lcd); color: var(--ink); border-radius: 22px; padding: 48px;
+           box-shadow: inset 0 0 0 6px #A9B98D, inset 0 10px 30px rgba(0,0,0,.18), 0 20px 60px rgba(0,0,0,.4); }
+  .panel h2 { color: var(--ink); }
+  .panel .intro { color: #3E4B33; margin-bottom: 30px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .col { background: rgba(255,255,255,.28); border-radius: 14px; padding: 26px 26px 20px; }
+  .col h3 { font-stretch: 118%; font-size: 26px; margin: 0 0 2px; }
+  .col .sub { font-weight: 700; color: #3E4B33; margin: 0 0 12px; }
+  .col ul { margin: 0; padding-left: 20px; }
+  .col li { margin: 0 0 6px; }
+  .promise { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 26px 0 0; padding: 0; list-style: none; font-weight: 700; }
+  .promise li::before { content: "✓"; margin-right: 8px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } .panel { padding: 26px 18px; } .col { padding: 20px 18px 14px; } }
+
+  /* install */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; counter-reset: s; padding: 0; list-style: none; margin: 0; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 16px;
+    background: var(--lcd); color: var(--ink); border-radius: 10px; font-weight: 850; font-size: 28px; font-stretch: 125%; }
+  .steps h3 { font-size: 22px; margin: 0 0 6px; }
+  .steps p { margin: 0; color: var(--body); }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; gap: 26px; } }
+
+  /* faq */
+  .faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; }
+  details { border-top: 1px solid var(--line); padding: 18px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 700; font-size: 19px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--gold); font-size: 26px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 12px 0 0; color: var(--body); }
+  @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; gap: 10px; } }
+
+  /* support */
+  .support { background: var(--panel); border-radius: 22px; padding: 44px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; align-items: center; }
+  .support h2 { margin-bottom: 10px; }
+  .support p { color: var(--body); margin: 0; }
+  .support .mail { font-size: clamp(18px, 2.4vw, 24px); font-weight: 750; color: var(--gold); word-break: break-all; display: block; margin: 0 0 14px; }
+  @media (max-width: 760px) { .support { grid-template-columns: 1fr; padding: 28px 20px; } .support .btn { width: 100%; } }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  footer { background: var(--deep); padding: 0 0 40px; font-size: 15px; color: var(--muted); }
+  footer .stripes { height: 24px; margin-bottom: 36px; }
+  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
+  footer img { width: 140px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+  footer nav a { text-decoration: none; }
+  footer p { margin: 22px 0 0; max-width: 62em; font-size: 13px; opacity: .8; }
+</style>
+</head>
+<body>
+
+<div class="stripes" aria-hidden="true"></div>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="logo.svg" width="674" height="182" alt="Retro LCD"></a>
+    <nav aria-label="Main">
+      <a href="#faces">Collection</a>
+      <a href="#free-pro">Free and Pro</a>
+      <a href="#install">Install</a>
+      <a href="#faq">Questions</a>
+      <a href="#support">Support</a>
+    </nav>
+    <a class="btn" href="#faces">Browse faces</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-copy">
+    <span class="eyebrow">Garmin AMOLED watch faces</span>
+    <h1>Your Garmin, back in 1983.</h1>
+    <p class="lede">Eleven watch faces and a weather app for round AMOLED fēnix, epix, Forerunner and Venu watches. Segment digits, goal rings, big readable type. Every reading is free.</p>
+    <div class="ctas">
+      <a class="btn" href="https://apps.garmin.com/apps/710d18d2-56f3-46cf-a6a4-5957e4888141" rel="noopener">Get Retro LCD Lite free</a>
+      <a class="btn btn-quiet" href="#faces">See all {{COUNT}} designs</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="img/hero-lineup.webp" width="1400" height="576" alt="Five Retro LCD faces on round watches: Diver, Big LCD, Retro LCD, Quad Achievements and Cockpit" fetchpriority="high">
+  </div>
+  <div class="wrap">
+    <ul class="trust">
+      <li>All the data is free</li>
+      <li>No trials, no unlock codes</li>
+      <li>AMOLED-friendly always-on</li>
+      <li>Made for 454 and 466 px AMOLED screens</li>
+    </ul>
+  </div>
+</div>
+
+<main>
+<section id="faces">
+  <div class="wrap">
+    <h2>The collection</h2>
+    <p class="intro">Each one has its own name and look. The faces all have swappable fields, a dim always-on mode that moves every minute to protect AMOLED screens, and tap-to-open fields on touch watches.</p>
+    <nav class="picker" aria-label="Jump to a design">{{PICKER}}</nav>
+{{FACES}}
+  </div>
+</section>
+
+<section id="free-pro" class="fp">
+  <div class="wrap">
+    <div class="panel">
+      <h2>All the data is free. Pro is for looks.</h2>
+      <p class="intro">Every face has a free edition with every reading, graph and tap action. Some faces will also get a Pro edition with more colours and styles. That's the only difference. Pro editions aren't on sale yet.</p>
+      <div class="cols">
+        <div class="col">
+          <h3>Free</h3>
+          <p class="sub">Every face, every reading</p>
+          <ul>
+            <li>All data fields, gauges, goals and graphs</li>
+            <li>Weather, heart rate, Body Battery, sleep, steps and more</li>
+            <li>Tap a field to open the matching Garmin screen (touch watches)</li>
+            <li>12/24-hour, date formats, units that follow your watch</li>
+            <li>Dim, AMOLED-friendly always-on mode</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Pro</h3>
+          <p class="sub">More looks, coming to some faces</p>
+          <ul>
+            <li>More themes and colour palettes</li>
+            <li>Extra dials: camo, steel, snow textures</li>
+            <li>Digit styles, Big and Giant time</li>
+            <li>Your own colours for bars, arcs and stripes</li>
+            <li>Saved looks (presets) on some faces</li>
+          </ul>
+        </div>
+      </div>
+      <ul class="promise">
+        <li>No trials</li>
+        <li>No unlock codes</li>
+        <li>Pro paid through the Connect IQ Store, nothing else</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install in a minute</h2>
+    <p class="intro">You need the free Connect IQ Store app on your phone, paired with your watch.</p>
+    <ol class="steps">
+      <li><h3>Open the store</h3><p>Tap a "free" button on this page from your phone, or search "RetroLCD" in the Connect IQ Store app.</p></li>
+      <li><h3>Install</h3><p>Tap Install. Your watch downloads the face the next time it syncs with your phone.</p></li>
+      <li><h3>Make it yours</h3><p>On the watch, hold Menu › Watch Face › Customize. Or change everything from Garmin Connect on your phone.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <h2>Questions</h2>
+      <p class="intro">Something else? <a href="#support">Ask us</a>.</p>
+    </div>
+    <div>
+      <details>
+        <summary>Which watches are supported?</summary>
+        <p>Round AMOLED Garmin watches with 454 or 466 pixel screens: fēnix 8 and 8 Pro AMOLED, fēnix 9 and 9 Pro (including inReach models), epix Pro 51mm, Forerunner 965, 970 and 570 47mm, MARQ Gen 3, D2 Mach 2, Descent Mk3 51mm, Venu 3, Venu 4 45mm and Approach S70 and S72 47mm. The store page shows the exact list for each face.</p>
+      </details>
+      <details>
+        <summary>What do I get for free?</summary>
+        <p>All of the data: every field, gauge, goal, graph and tap action. Pro editions, on the faces that have them, add looks only: more themes, colours, dials and styles.</p>
+      </details>
+      <details>
+        <summary>Will it drain my battery?</summary>
+        <p>They're built to be easy on it: the faces update once a minute, run no background services, and use a dim always-on mode that moves a little every minute to protect AMOLED screens from burn-in.</p>
+      </details>
+      <details>
+        <summary>When are the "coming soon" faces out?</summary>
+        <p>They're in testing now. Tap "Email me when it's out" on any of them and we'll write once it's on the Connect IQ Store.</p>
+      </details>
+      <details>
+        <summary>Is there a trial or an unlock code?</summary>
+        <p>No. Free editions are free for good, and Pro editions are paid through Garmin's own store. No third-party payment apps.</p>
+      </details>
+      <details>
+        <summary>Something looks wrong on my watch. What do I do?</summary>
+        <p>Email <a href="mailto:retrolcd@agentmail.to">retrolcd@agentmail.to</a> with your watch model and, if you can, a photo. Every report gets read.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="support" style="padding-top:0">
+  <div class="wrap">
+    <div class="support">
+      <div>
+        <h2>Need a hand?</h2>
+        <p>Questions, bugs or an idea for a face: send us a note with your watch model. A real person reads every email.</p>
+      </div>
+      <div>
+        <a class="mail" href="mailto:retrolcd@agentmail.to">retrolcd@agentmail.to</a>
+        <a class="btn" href="mailto:retrolcd@agentmail.to?subject=Retro%20LCD%20support&amp;body=My%20watch%20model%3A%20%0AFace%3A%20%0A">Email support</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="stripes" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="row">
+      <img src="logo.svg" width="674" height="182" alt="Retro LCD">
+      <nav aria-label="Footer">
+        <a href="#faces">Faces</a><a href="#free-pro">Free and Pro</a><a href="#install">Install</a><a href="#support">Support</a>
+      </nav>
+    </div>
+    <p>Retro LCD is an independent developer, not affiliated with or endorsed by Garmin. Garmin, fēnix, epix, Forerunner, Venu and Connect IQ are trademarks of Garmin Ltd. or its subsidiaries. Watch cases are illustrations; faces are real renders and look slightly different on each watch.</p>
+  </div>
+</footer>
+</body>
+</html>
